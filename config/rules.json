@@ -1,0 +1,57 @@
+{
+  "join_key": "order_id",
+  "tolerance": 1.0,
+  "date_formats": [
+    "%Y-%m-%d",
+    "%d-%m-%Y",
+    "%Y/%m/%d",
+    "%d/%m/%Y"
+  ],
+  "required_orders_columns": [
+    "order_id",
+    "order_date",
+    "gross_amount",
+    "expected_payout"
+  ],
+  "required_payouts_columns": [
+    "order_id",
+    "settlement_date",
+    "actual_payout"
+  ],
+  "txn_type_aliases": {
+    "settlement": "order",
+    "settled": "order",
+    "order": "order",
+    "refund": "refund",
+    "refunded": "refund",
+    "chargeback": "chargeback"
+  },
+  "profiles": {
+    "default": {
+      "orders_map": {
+        "order_id": ["order_id"],
+        "order_date": ["order_date"],
+        "gross_amount": ["gross_amount"],
+        "expected_payout": ["expected_payout"]
+      },
+      "payouts_map": {
+        "order_id": ["order_id"],
+        "settlement_date": ["settlement_date"],
+        "actual_payout": ["actual_payout"]
+      }
+    },
+    "meesho": {
+      "orders_map": {
+        "order_id": ["sub_order_no", "order_id"],
+        "order_date": ["order_date", "created_at"],
+        "gross_amount": ["gross_amount", "order_value"],
+        "expected_payout": ["expected_payout", "supplier_payable"]
+      },
+      "payouts_map": {
+        "order_id": ["sub_order_no", "order_id"],
+        "settlement_date": ["payment_date", "settlement_date"],
+        "actual_payout": ["final_settlement_amount", "payout"]
+      }
+    }
+  }
+}
